@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>카카오톡</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .phone {
+      position: relative;
+    position:relative;
+    width:375px;
+    max-width:90vw;
+
+    }
+
+    .phone img {
+    width:100%;
+    display:block;
+    border-radius:24px;
+    border:3px solid black;
+    }
+
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    .overlay-btn {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      bottom: 80px;   /* 위치는 마음에 안 들면 숫자 조절하면 됨 */
+      right: 30px;
+    }
+      .overlay-btn:hover {
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    #btn1 { background: #00c851; top: 138px; right: 310px; } 
+    #btn2 { background: #3399ff; top: 680px; right: 265px; } 
+    #btn3 { background: #ff4444; top: 680px; right: 210px; } 
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <!-- 1번 화면 -->
+    <div id="screen1" class="screen active">
+      <img src="img/1.png" alt="화면 1" />
+      <button id="btn1" class="overlay-btn"></button>
+    </div>
+
+    <!-- 2번 화면 -->
+    <div id="screen2" class="screen">
+      <img src="img/2.png" alt="화면 2" />
+      <button id="btn2" class="overlay-btn"></button>
+    </div>
+
+    <!-- 3번 화면 -->
+    <div id="screen3" class="screen">
+      <img src="img/3.png" alt="화면 3" />
+      <button id="btn3" class="overlay-btn"></button>
+    </div>
+
+    <!-- 4번 화면 (버튼 없음, 마지막) -->
+    <div id="screen4" class="screen">
+      <img src="img/4.png" alt="화면 4" />
+    </div>
+  </div>
+
+  <script>
+    const screens = [
+      document.getElementById("screen1"),
+      document.getElementById("screen2"),
+      document.getElementById("screen3"),
+      document.getElementById("screen4")
+    ];
+
+    function showScreen(index) {
+      screens.forEach((s, i) => {
+        s.classList.toggle("active", i === index);
+      });
+    }
+
+    document.getElementById("btn1").addEventListener("click", () => {
+      showScreen(1); // 2번 화면
+    });
+
+    document.getElementById("btn2").addEventListener("click", () => {
+      showScreen(2); // 3번 화면
+    });
+
+    document.getElementById("btn3").addEventListener("click", () => {
+      showScreen(3); // 4번 화면
+    });
+  </script>
+</body>
+</html>
